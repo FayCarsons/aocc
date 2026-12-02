@@ -20,7 +20,7 @@ static inline u64 hashMix(u64 x) {
 AOC_HASH_INT(hashBool, bool)
 AOC_HASH_INT(hashChar, char)
 AOC_HASH_INT(hashSChar, signed char)
-AOC_HASH_INT(hashUChar, unsigned char)
+AOC_HASH_INT(hashUChar, Char)
 AOC_HASH_INT(hashShort, short)
 AOC_HASH_INT(hashUShort, unsigned short)
 AOC_HASH_INT(hashInt, int)
@@ -47,10 +47,10 @@ static inline u64 hashFloat(float x) { return hashDouble(x); }
 // long double has padding bytes on x86; narrowing only adds collisions.
 static inline u64 hashLDouble(long double x) { return hashDouble((double)x); }
 
-static inline u64 hashStr(const char *s) {
+static inline u64 hashStr(const Char *s) {
   u64 h = 0xcbf29ce484222325;
   for (; *s; ++s) {
-    h ^= (unsigned char)*s;
+    h ^= (Char)*s;
     h *= 0x100000001b3;
   }
   return hashMix(h);
@@ -61,7 +61,7 @@ static inline u64 hashStr(const char *s) {
       bool: hashBool,                                                          \
       char: hashChar,                                                          \
       signed char: hashSChar,                                                  \
-      unsigned char: hashUChar,                                                \
+      Char: hashUChar,                                                         \
       short: hashShort,                                                        \
       unsigned short: hashUShort,                                              \
       int: hashInt,                                                            \

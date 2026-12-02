@@ -22,6 +22,8 @@ typedef size_t usize;
 typedef float f32;
 typedef double f64;
 
+typedef unsigned char Char;
+
 #define die(label)                                                             \
   do {                                                                         \
     perror(label);                                                             \

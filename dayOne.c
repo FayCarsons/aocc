@@ -1,3 +1,4 @@
+#include "ordering.h"
 #include "str.h"
 #include "vector.c"
 
@@ -6,39 +7,38 @@
 #define MAP_VALUE u32
 #include "map.c"
 
-const unsigned char *testInput = "57 \
-57 \
-55 \
-57 \
-76 \
-78 \
-57 \
-45 \
-43 \
-78 \
-43 \
-76 \
-43 \
-78 \
-57 \
-45 \
-57 \
-76 \
-43 \
-43 \
-76";
+const char *testInput = "57\n"
+                        "57\n"
+                        "55\n"
+                        "57\n"
+                        "76\n"
+                        "78\n"
+                        "57\n"
+                        "45\n"
+                        "43\n"
+                        "78\n"
+                        "43\n"
+                        "76\n"
+                        "43\n"
+                        "78\n"
+                        "57\n"
+                        "45\n"
+                        "57\n"
+                        "76\n"
+                        "43\n"
+                        "43\n"
+                        "76\n";
 
-Vector(u32) getNumbers() {
-  String input = String_mk(testInput, strlen((const char *)testInput));
+static inline Vector(u32) getNumbers() {
+  String input = String_mk((const unsigned char *)testInput, strlen(testInput));
 
   Vector(String) lines = String_splitOnChar(&input, '\n');
-  Vector(String) snums = Vector_map(&lines, String, String_trim);
-  Vector(u32) nums = Vector_map(&snums, u32, String_toInt);
+  Vector(u32) nums = Vector_map(&lines, u32, String_toInt);
 
   return nums;
 }
 
-IntMap incFrequency(IntMap acc, u32 num) {
+static inline IntMap incFrequency(IntMap acc, u32 num) {
   u32 *entry = IntMap_lookup(&acc, num);
 
   if (entry) {
@@ -50,20 +50,27 @@ IntMap incFrequency(IntMap acc, u32 num) {
   return acc;
 }
 
-IntMap frequencies(Vector(u32) * nums) {
+static inline IntMap frequencies(Vector(u32) * nums) {
   IntMap acc = IntMap_mk();
 
   return Vector_fold(nums, acc, incFrequency);
 }
 
-u32 solve() {
+static inline int u32Cmp(const void *a, const void *b) {
+  u32 da = *(const u32 *)a, db = *(const u32 *)b;
+  return (int)cmp(da, db);
+}
+
+static inline u32 solve() {
   Vector(u32) numbers = getNumbers();
   IntMap freqs = frequencies(&numbers);
-  Vector(u32) orderedFreqs = IntMap_keys(&freqs);
+  Vector(IntMap_Entry) orderedFreqs = IntMap_entries(&freqs);
+  Vector(u32) values = Vector_map(&orderedFreqs, u32, IntMap_Entry_value);
+  Vector_sort(&values, u32Cmp);
 
-  u32 last = Vector_pop(&orderedFreqs);
-  u32 second = Vector_pop(&orderedFreqs);
-  u32 third = Vector_pop(&orderedFreqs);
+  usize end = values.len - 1;
+  u32 first = values.data[end], second = values.data[end - 1],
+      third = values.data[end - 2];
 
-  return last + second + third;
+  return first + second + third;
 }

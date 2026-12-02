@@ -6,10 +6,10 @@
 
 String File_readToString(const String *path) {
   usize capacity = path->len + 1;
-  char tempPathBuf[capacity];
-  const char *tempPath = String_toCStr(path, tempPathBuf, capacity);
+  Char tempPathBuf[capacity];
+  const Char *tempPath = String_toCStr(path, tempPathBuf, capacity);
 
-  FILE *file = fopen(tempPath, NULL);
+  FILE *file = fopen((const char *)tempPath, nullptr);
 
   if (!file)
     die("read to string");

@@ -15,10 +15,10 @@ typedef struct {
 } Arena;
 
 Arena mkArena(usize *maybeSize) {
-  usize size = maybeSize == NULL ? AOC_ARENA_INITIAL_SIZE : *maybeSize;
+  usize size = maybeSize == nullptr ? AOC_ARENA_INITIAL_SIZE : *maybeSize;
   unsigned char *mem = malloc(size);
 
-  if (mem == NULL) {
+  if (mem == nullptr) {
     printf("Failed to allocate arena");
     exit(EXIT_FAILURE);
   }
@@ -30,7 +30,7 @@ void *Arena_alloc(Arena *self, usize size, usize align) {
   usize aligned = (self->top + align - 1) & ~(align - 1);
 
   if (aligned + size >= self->size)
-    return NULL;
+    return nullptr;
   else {
     unsigned char *ptr = self->mem;
     self->top = aligned + size;

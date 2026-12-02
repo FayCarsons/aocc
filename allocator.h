@@ -23,7 +23,7 @@ static Allocator Allocator_system = {Allocator_systemAlloc,
                                      Allocator_systemDealloc};
 
 // Weak so every translation unit including this header shares one definition.
-__attribute__((weak)) thread_local Allocator *Allocator_current = NULL;
+__attribute__((weak)) thread_local Allocator *Allocator_current = nullptr;
 
 static inline Allocator *Allocator_get(void) {
   return Allocator_current ? Allocator_current : &Allocator_system;

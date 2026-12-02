@@ -4,7 +4,15 @@
 #include <math.h>
 #include <string.h>
 
-typedef enum { Less, Equal, Greater } Ordering;
+typedef enum { Less = -1, Equal = 0, Greater = 1 } Ordering;
+
+static inline bool Ordering_lte(Ordering self) {
+  return self == Less || self == Equal;
+}
+
+static inline bool Ordering_gte(Ordering self) {
+  return self == Greater || self == Equal;
+}
 
 #define AOC_ORDERING_INT(name, T)                                              \
   static inline Ordering name(T a, T b) {                                      \
@@ -34,7 +42,6 @@ AOC_ORDERING_INT(cmpLong, long)
 AOC_ORDERING_INT(cmpULong, unsigned long)
 AOC_ORDERING_INT(cmpLLong, long long)
 AOC_ORDERING_INT(cmpULLong, unsigned long long)
-
 AOC_ORDERING_FLOAT(cmpFloat, float)
 AOC_ORDERING_FLOAT(cmpDouble, double)
 AOC_ORDERING_FLOAT(cmpLDouble, long double)

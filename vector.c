@@ -1,6 +1,7 @@
 #ifndef AOC_VECTOR
 #define AOC_VECTOR
 
+#include "ordering.h"
 #include "prelude.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -86,5 +87,8 @@ static inline void *mkVectorData(usize size) {
   })
 
 #define Vector_isEmpty(self) ((self)->len == 0)
+
+#define Vector_sort(self, cmp)                                                 \
+  qsort((self)->data, (self)->len, sizeof *(self)->data, cmp)
 
 #endif /* ifndef AOC_VECTOR */

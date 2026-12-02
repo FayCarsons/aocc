@@ -9,29 +9,27 @@
 #define WHITESPACE " \r\t\n"
 
 typedef struct String {
-  const unsigned char *data;
+  const Char *data;
   usize len;
 } String;
 
-String String_mk(const unsigned char *data, usize len) {
-  return (String){data, len};
-}
+String String_mk(const Char *data, usize len) { return (String){data, len}; }
 
-String String_mkCopy(const unsigned char *data, usize len) {
-  const unsigned char *mem = malloc(len);
+String String_mkCopy(const Char *data, usize len) {
+  const Char *mem = malloc(len);
   memcpy((void *)mem, data, len);
 
   return String_mk(mem, len);
 }
 
-char String_get(const String *self, usize index) {
+Char String_get(const String *self, usize index) {
   if (index < self->len)
     return self->data[index];
   else
     die("String_get OOB");
 }
 
-bool String_containsChar(const String *self, const unsigned char needle) {
+bool String_containsChar(const String *self, const Char needle) {
   for (usize i = 0; i < self->len; ++i) {
     if (needle == self->data[i]) {
       return true;
@@ -51,38 +49,40 @@ static inline bool String_contains(const String *self, const String *needle) {
   die("unimplemented");
 }
 
-static inline const char *String_toCStr(const String *self, char *buf,
+static inline const Char *String_toCStr(const String *self, Char *buf,
                                         usize capacity) {
   if (self->len >= capacity)
-    return NULL;
+    return nullptr;
 
   memcpy(buf, self->data, self->len);
-  buf[self->len] = (char)0;
+  buf[self->len] = (Char)0;
 
   return buf;
 }
 
 static inline Vector(String)
-    String_splitOnChar(const String *self, const unsigned char needle) {
+    String_splitOnChar(const String *self, const Char needle) {
   Vector(String) acc = Vector_mk(String);
   u32 index = 0, scratchIndex = 0;
-  unsigned char scratch[self->len + 1];
+  Char scratch[self->len + 1];
 
   // There is certainly a better way to do this
   while (index < self->len) {
+
     // accumulate into scratch while not matches
     while (index < self->len) {
-      unsigned char curr = String_get(self, index);
+      Char curr = String_get(self, index);
       index++;
       if (curr != needle) {
         scratch[scratchIndex] = curr;
+        scratchIndex++;
       } else
         break;
     }
 
     // Skip while matches
     while (index < self->len) {
-      unsigned char curr = String_get(self, index);
+      Char curr = String_get(self, index);
       if (curr != needle) {
         String slice = String_mkCopy(scratch, scratchIndex);
         Vector_push(&acc, slice);

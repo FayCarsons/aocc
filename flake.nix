@@ -12,7 +12,7 @@
         pkgs = import nixpkgs { inherit system; };
         run = pkgs.writeShellScriptBin "run" ''
           set -e
-          clang $(cat compile_flags.txt) main.c
+          clang $(cat compile_flags.txt) solutions/main.c
           ./a.out
         '';
       in

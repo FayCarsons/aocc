@@ -32,7 +32,7 @@ const char *testInput = "57\n"
                         "76\n";
 
 static inline Vector(u32) getNumbers() {
-  const char fpaths[] = "dayOne.txt";
+  const char fpaths[] = "solutions/dayOne.txt";
   String path = String_mk((const Char *)fpaths, strlen(fpaths));
   String input = File_readToString(&path);
 

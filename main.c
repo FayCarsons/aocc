@@ -6,9 +6,7 @@ int main(int argc, char *argv[]) {
   ignore(argc);
   ignore(argv);
 
-  printf("start");
-
-  u32 answer = solve();
+  u32 answer = solvePart2();
   printf("answer = \n%d\n", answer);
   return EXIT_SUCCESS;
 }

@@ -5,26 +5,31 @@
 #include <stdio.h>
 
 String File_readToString(const String *path) {
-  usize capacity = path->len + 1;
-  Char tempPathBuf[capacity];
-  const Char *tempPath = String_toCStr(path, tempPathBuf, capacity);
+  Char pathBuf[path->len + 1];
+  const char *cpath =
+      (const char *)String_toCStr(path, pathBuf, sizeof pathBuf);
 
-  FILE *file = fopen((const char *)tempPath, nullptr);
-
+  FILE *file = fopen(cpath, "rb");
   if (!file)
-    die("read to string");
+    die("fopen");
 
-  fseek(file, 0, SEEK_END);
-  usize length = ftell(file);
+  if (fseek(file, 0, SEEK_END) != 0)
+    die("fseek");
+  long length = ftell(file);
+  if (length < 0)
+    die("ftell");
+  rewind(file);
 
-  unsigned char *contents = malloc(length + 1);
+  Char *contents = malloc((usize)length + 1);
   if (!contents)
-    die("allocate string memory");
+    die("malloc");
 
-  fread(contents, 1, length, file);
-  contents[length] = (char)0;
+  if (fread(contents, 1, (usize)length, file) != (usize)length)
+    die("fread");
+  fclose(file);
 
-  return String_mk(contents, length);
+  contents[length] = '\0';
+  return String_mk(contents, (usize)length);
 }
 
 #endif /* ifndef AOC_FILE */

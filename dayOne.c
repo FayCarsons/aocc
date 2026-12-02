@@ -1,6 +1,8 @@
+#include "file.c"
 #include "ordering.h"
 #include "str.h"
 #include "vector.c"
+#include <stdio.h>
 
 #define MAP_NAME IntMap
 #define MAP_KEY u32
@@ -30,7 +32,9 @@ const char *testInput = "57\n"
                         "76\n";
 
 static inline Vector(u32) getNumbers() {
-  String input = String_mk((const unsigned char *)testInput, strlen(testInput));
+  const char fpaths[] = "dayOne.txt";
+  String path = String_mk((const Char *)fpaths, strlen(fpaths));
+  String input = File_readToString(&path);
 
   Vector(String) lines = String_splitOnChar(&input, '\n');
   Vector(u32) nums = Vector_map(&lines, u32, String_toInt);
@@ -56,26 +60,41 @@ static inline IntMap frequencies(Vector(u32) * nums) {
   return Vector_fold(nums, acc, incFrequency);
 }
 
-static inline int u32Cmp(const void *a, const void *b) {
-  u32 da = *(const u32 *)a, db = *(const u32 *)b;
-  return (int)cmp(da, db);
+static inline int Entry_cmp(const void *a, const void *b) {
+  IntMap_Entry da = *(const IntMap_Entry *)a, db = *(const IntMap_Entry *)b;
+  return (int)cmp(da.value, db.value);
 }
 
-static inline u32 solve() {
+// static inline void showEntry(FILE *out, IntMap_Entry *entry) {
+//   fprintf(out, "%d : %d", entry->key, entry->value);
+// }
+
+static inline Vector(u32) numsSortedByFreq() {
   Vector(u32) numbers = getNumbers();
-  Vector_show(&numbers);
-  IntMap freqs = frequencies(&numbers);
 
-  Vector(IntMap_Entry) orderedFreqs = IntMap_entries(&freqs);
-  Vector(u32) values = Vector_map(&orderedFreqs, u32, IntMap_Entry_value);
-  Vector_sort(&values, u32Cmp);
+  IntMap freqMap = frequencies(&numbers);
+  Vector(IntMap_Entry) freqs = IntMap_entries(&freqMap);
 
-  usize end = values.len - 1;
-  u32 first = values.data[end], second = values.data[end - 1],
-      third = values.data[end - 2];
+  Vector_sort(&freqs, Entry_cmp);
 
-  Vector_show(&values);
-  printf("first = %d\nsecond = %d\nthird = %d\n", first, second, third);
+  return Vector_map(&freqs, u32, IntMap_Entry_key);
+}
+
+static inline u32 solvePart1() {
+  Vector(u32) nums = numsSortedByFreq();
+
+  usize end = nums.len - 1;
+
+  u32 first = nums.data[end], second = nums.data[end - 1],
+      third = nums.data[end - 2];
+
+  return first * second * third;
+}
+
+static inline u32 solvePart2() {
+  Vector(u32) nums = numsSortedByFreq();
+
+  u32 first = nums.data[0], second = nums.data[1], third = nums.data[2];
 
   return first * second * third;
 }

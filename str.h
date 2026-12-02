@@ -61,36 +61,18 @@ static inline const Char *String_toCStr(const String *self, Char *buf,
 }
 
 static inline Vector(String)
-    String_splitOnChar(const String *self, const Char needle) {
+    String_splitOnChar(const String *self, Char needle) {
   Vector(String) acc = Vector_mk(String);
-  u32 index = 0, scratchIndex = 0;
-  Char scratch[self->len + 1];
+  const Char *p = self->data, *end = self->data + self->len;
 
-  // There is certainly a better way to do this
-  while (index < self->len) {
+  while (p < end) {
+    const Char *hit = memchr(p, needle, (usize)(end - p));
+    const Char *stop = hit ? hit : end;
 
-    // accumulate into scratch while not matches
-    while (index < self->len) {
-      Char curr = String_get(self, index);
-      index++;
-      if (curr != needle) {
-        scratch[scratchIndex] = curr;
-        scratchIndex++;
-      } else
-        break;
-    }
+    if (stop > p)
+      Vector_push(&acc, String_mk(p, (usize)(stop - p)));
 
-    // Skip while matches
-    while (index < self->len) {
-      Char curr = String_get(self, index);
-      if (curr != needle) {
-        String slice = String_mkCopy(scratch, scratchIndex);
-        Vector_push(&acc, slice);
-        scratchIndex = 0;
-        break;
-      } else
-        index++;
-    }
+    p = stop + 1;
   }
 
   return acc;

@@ -109,6 +109,10 @@ typedef struct MAP_ENTRY {
   MAP_VALUE value;
 } MAP_ENTRY;
 
+static inline MAP_KEY MAP_CAT(MAP_ENTRY, key)(MAP_ENTRY *self) {
+  return self->key;
+}
+
 static inline MAP_VALUE MAP_CAT(MAP_ENTRY, value)(MAP_ENTRY *self) {
   return self->value;
 }

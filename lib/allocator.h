@@ -1,5 +1,4 @@
-#ifndef AOC_ALLOCATOR
-#define AOC_ALLOCATOR
+#pragma once
 
 #include "prelude.h"
 #include <stdlib.h>
@@ -54,5 +53,3 @@ static inline AllocatorScope Allocator_enter(Allocator *next) {
   for (AllocatorScope aw_scope_                                                \
        __attribute__((cleanup(Allocator_restore))) = Allocator_enter(a);       \
        aw_scope_.once; aw_scope_.once = false)
-
-#endif // !AOC_ALLOCATOR

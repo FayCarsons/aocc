@@ -1,5 +1,4 @@
-#ifndef AOC_ARENA
-#define AOC_ARENA
+#pragma once
 
 #include "prelude.h"
 #include <stdio.h>
@@ -58,5 +57,3 @@ void Arena_clearZeroed(Arena *self) {
   memset((void *)self->mem, 0, self->size);
   Arena_clear(self);
 }
-
-#endif /* ifndef AOC_ARENA */

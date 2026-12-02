@@ -1,5 +1,4 @@
-#ifndef AOC_ORDERING
-#define AOC_ORDERING
+#pragma once
 
 #include <math.h>
 #include <string.h>
@@ -70,5 +69,3 @@ static inline Ordering cmpStr(const char *a, const char *b) {
       long double: cmpLDouble,                                                 \
       char *: cmpStr,                                                          \
       const char *: cmpStr)(a, b)
-
-#endif // !AOC_ORDERING

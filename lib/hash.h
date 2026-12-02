@@ -1,5 +1,4 @@
-#ifndef AOC_HASH
-#define AOC_HASH
+#pragma once
 
 #include "prelude.h"
 #include <math.h>
@@ -75,5 +74,3 @@ static inline u64 hashStr(const Char *s) {
       long double: hashLDouble,                                                \
       char *: hashStr,                                                         \
       const char *: hashStr)(x)
-
-#endif // !AOC_HASH

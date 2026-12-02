@@ -1,8 +1,9 @@
+#pragma once
+
 #include "file.c"
 #include "ordering.h"
 #include "str.h"
 #include "vector.c"
-#include <stdio.h>
 
 #define MAP_NAME IntMap
 #define MAP_KEY u32

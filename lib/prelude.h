@@ -1,5 +1,4 @@
-#ifndef AOC_NUM
-#define AOC_NUM
+#pragma once
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -30,6 +29,4 @@ typedef unsigned char Char;
     exit(EXIT_FAILURE);                                                        \
   } while (false)
 
-#define ignore(x) (void)x
-
-#endif /* ifndef AOC_NUM */
+#define ignore(...) ((void)__VA_ARGS__)

@@ -1,5 +1,4 @@
-#ifndef AOC_STRING
-#define AOC_STRING
+#pragma once
 
 #include "prelude.h"
 #include "vector.c"
@@ -81,21 +80,28 @@ static inline Vector(String)
 static inline String String_trim(const String *self) {
   usize idx = 0;
 
-  while (!strchr(WHITESPACE, String_get(self, idx)))
+  while (strchr(WHITESPACE, String_get(self, idx)))
     idx++;
 
   usize end = self->len - 1;
-  while (!strchr(WHITESPACE, String_get(self, end)))
+  while (strchr(WHITESPACE, String_get(self, end)))
     end--;
 
-  return String_mkCopy(&self->data[idx], end - idx);
+  return String_mkCopy(&self->data[idx], end - idx + 1);
 }
 
 static inline i32 String_toInt(const String *self) {
   char temp[self->len + 1];
-  const char *buf = String_toCStr(self, temp, self->len + 1);
+  const Char *buf = String_toCStr(self, (Char *)temp, self->len + 1);
 
-  return atoi(buf);
+  return atoi((const char *)buf);
 }
 
-#endif // !AOC_STRING
+static inline Vector(Char) String_toVec(const String *self) {
+  Vector(Char) acc = Vector_withCapacity(Char, self->len);
+
+  for (usize idx = 0; idx < self->len; ++idx)
+    Vector_push(&acc, self->data[idx]);
+
+  return acc;
+}

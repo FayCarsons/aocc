@@ -1,5 +1,4 @@
-#ifndef AOC_LIST
-#define AOC_LIST
+#pragma once
 
 #include "prelude.h"
 
@@ -82,5 +81,3 @@
                                                                                \
     head                                                                       \
   })
-
-#endif /* ifndef AOC_LIST */

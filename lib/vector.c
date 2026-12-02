@@ -1,5 +1,4 @@
-#ifndef AOC_VECTOR
-#define AOC_VECTOR
+#pragma once
 
 #include "ordering.h"
 #include "prelude.h"
@@ -53,8 +52,12 @@ static inline void *mkVectorData(usize size) {
 
 #define Vector_pop(self)                                                       \
   __extension__({                                                              \
-    auto vp_self_ = (self);                                                    \
-    vp_self_->data[--vp_self_->len];                                           \
+    if (!Vector_isEmpty(self)) {                                               \
+      auto vp_self_ = (self);                                                  \
+      vp_self_->data[--vp_self_->len];                                         \
+    } else {                                                                   \
+      nullptr;                                                                 \
+    }                                                                          \
   })
 
 #define Vector_map(self, U, f)                                                 \
@@ -168,5 +171,3 @@ AOC_VECTOR_SHOW(Vector_showConstStr_, Vector_ConstStr_, "\"%s\"")
 #define Vector_showWith(self, f) Vector_fshowWith(stdout, self, f)
 
 #define Vector_show(self) Vector_fshow(stdout, self)
-
-#endif /* ifndef AOC_VECTOR */

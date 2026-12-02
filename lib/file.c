@@ -1,5 +1,4 @@
-#ifndef AOC_FILE
-#define AOC_FILE
+#pragma once
 
 #include "str.h"
 #include <stdio.h>
@@ -15,9 +14,11 @@ String File_readToString(const String *path) {
 
   if (fseek(file, 0, SEEK_END) != 0)
     die("fseek");
-  long length = ftell(file);
+
+  u32 length = ftell(file);
   if (length < 0)
     die("ftell");
+
   rewind(file);
 
   Char *contents = malloc((usize)length + 1);
@@ -26,10 +27,10 @@ String File_readToString(const String *path) {
 
   if (fread(contents, 1, (usize)length, file) != (usize)length)
     die("fread");
+
   fclose(file);
 
   contents[length] = '\0';
+
   return String_mk(contents, (usize)length);
 }
-
-#endif /* ifndef AOC_FILE */

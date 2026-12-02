@@ -63,7 +63,9 @@ static inline int u32Cmp(const void *a, const void *b) {
 
 static inline u32 solve() {
   Vector(u32) numbers = getNumbers();
+  Vector_show(&numbers);
   IntMap freqs = frequencies(&numbers);
+
   Vector(IntMap_Entry) orderedFreqs = IntMap_entries(&freqs);
   Vector(u32) values = Vector_map(&orderedFreqs, u32, IntMap_Entry_value);
   Vector_sort(&values, u32Cmp);
@@ -72,5 +74,8 @@ static inline u32 solve() {
   u32 first = values.data[end], second = values.data[end - 1],
       third = values.data[end - 2];
 
-  return first + second + third;
+  Vector_show(&values);
+  printf("first = %d\nsecond = %d\nthird = %d\n", first, second, third);
+
+  return first * second * third;
 }

@@ -16,7 +16,7 @@ static inline bool Ordering_gte(Ordering self) {
 
 #define AOC_ORDERING_INT(name, T)                                              \
   static inline Ordering name(T a, T b) {                                      \
-    return (Ordering)((a > b) - (a < b) + 1);                                  \
+    return (Ordering)((a > b) - (a < b));                                      \
   }
 
 // NaN sorts after every number and equal to itself, so sorting stays total.
@@ -27,7 +27,7 @@ static inline bool Ordering_gte(Ordering self) {
     if (aNan || bNan)                                                          \
       return (Ordering)(aNan - bNan + 1);                                      \
                                                                                \
-    return (Ordering)((a > b) - (a < b) + 1);                                  \
+    return (Ordering)((a > b) - (a < b));                                      \
   }
 
 AOC_ORDERING_INT(cmpBool, bool)
@@ -48,7 +48,7 @@ AOC_ORDERING_FLOAT(cmpLDouble, long double)
 
 static inline Ordering cmpStr(const char *a, const char *b) {
   int r = strcmp(a, b);
-  return (Ordering)((r > 0) - (r < 0) + 1);
+  return (Ordering)((r > 0) - (r < 0));
 }
 
 #define cmp(a, b)                                                              \

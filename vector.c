@@ -91,4 +91,82 @@ static inline void *mkVectorData(usize size) {
 #define Vector_sort(self, cmp)                                                 \
   qsort((self)->data, (self)->len, sizeof *(self)->data, cmp)
 
+// Element printers for Vector_show. Each takes a pointer to one element, which
+// is also the shape a custom printer for Vector_showWith must have:
+//   void showFoo(FILE *stream, const Foo *x);
+#define AOC_VECTOR_SHOW(name, T, fmt)                                          \
+  static inline void name(FILE *stream, const T *x) {                          \
+    fprintf(stream, fmt, *x);                                                  \
+  }
+
+// Typedefs so `const T *` means "pointer to const char *", not `const char **`.
+typedef char *Vector_Str_;
+typedef const char *Vector_ConstStr_;
+
+static inline void Vector_showBool_(FILE *stream, const bool *x) {
+  fputs(*x ? "true" : "false", stream);
+}
+
+AOC_VECTOR_SHOW(Vector_showChar_, char, "'%c'")
+AOC_VECTOR_SHOW(Vector_showSChar_, signed char, "%hhd")
+AOC_VECTOR_SHOW(Vector_showUChar_, unsigned char, "%hhu")
+AOC_VECTOR_SHOW(Vector_showShort_, short, "%hd")
+AOC_VECTOR_SHOW(Vector_showUShort_, unsigned short, "%hu")
+AOC_VECTOR_SHOW(Vector_showInt_, int, "%d")
+AOC_VECTOR_SHOW(Vector_showUInt_, unsigned int, "%u")
+AOC_VECTOR_SHOW(Vector_showLong_, long, "%ld")
+AOC_VECTOR_SHOW(Vector_showULong_, unsigned long, "%lu")
+AOC_VECTOR_SHOW(Vector_showLLong_, long long, "%lld")
+AOC_VECTOR_SHOW(Vector_showULLong_, unsigned long long, "%llu")
+AOC_VECTOR_SHOW(Vector_showFloat_, float, "%g")
+AOC_VECTOR_SHOW(Vector_showDouble_, double, "%g")
+AOC_VECTOR_SHOW(Vector_showLDouble_, long double, "%Lg")
+AOC_VECTOR_SHOW(Vector_showStr_, Vector_Str_, "\"%s\"")
+AOC_VECTOR_SHOW(Vector_showConstStr_, Vector_ConstStr_, "\"%s\"")
+
+// Picks an element printer from the element type, like cmp() and hash() do.
+// _Generic doesn't evaluate `self`, so this has no side effects. An element
+// type not listed here is a compile error; use Vector_showWith for it.
+#define Vector_elemShower_(self)                                               \
+  _Generic(*(self)->data,                                                      \
+      bool: Vector_showBool_,                                                  \
+      char: Vector_showChar_,                                                  \
+      signed char: Vector_showSChar_,                                          \
+      unsigned char: Vector_showUChar_,                                        \
+      short: Vector_showShort_,                                                \
+      unsigned short: Vector_showUShort_,                                      \
+      int: Vector_showInt_,                                                    \
+      unsigned int: Vector_showUInt_,                                          \
+      long: Vector_showLong_,                                                  \
+      unsigned long: Vector_showULong_,                                        \
+      long long: Vector_showLLong_,                                            \
+      unsigned long long: Vector_showULLong_,                                  \
+      float: Vector_showFloat_,                                                \
+      double: Vector_showDouble_,                                              \
+      long double: Vector_showLDouble_,                                        \
+      char *: Vector_showStr_,                                                 \
+      const char *: Vector_showConstStr_)
+
+// Prints `[a, b, c]` and a newline, calling f(stream, &element) for each one.
+#define Vector_fshowWith(stream, self, f)                                      \
+  __extension__({                                                              \
+    FILE *vs_stream_ = (stream);                                               \
+    auto vs_self_ = (self);                                                    \
+                                                                               \
+    fputc('[', vs_stream_);                                                    \
+    for (usize vs_i_ = 0; vs_i_ < vs_self_->len; ++vs_i_) {                    \
+      if (vs_i_ > 0)                                                           \
+        fputs(", ", vs_stream_);                                               \
+      (f)(vs_stream_, &vs_self_->data[vs_i_]);                                 \
+    }                                                                          \
+    fputs("]\n", vs_stream_);                                                  \
+  })
+
+#define Vector_fshow(stream, self)                                             \
+  Vector_fshowWith(stream, self, Vector_elemShower_(self))
+
+#define Vector_showWith(self, f) Vector_fshowWith(stdout, self, f)
+
+#define Vector_show(self) Vector_fshow(stdout, self)
+
 #endif /* ifndef AOC_VECTOR */
